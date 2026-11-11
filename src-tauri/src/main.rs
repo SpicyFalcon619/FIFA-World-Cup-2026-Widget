@@ -3,19 +3,16 @@
 
 mod commands;
 mod models;
-mod notifications;
 mod polling;
 mod window_effects;
 
 use tauri::Manager;
 
 fn main() {
-    let _ = dotenvy::dotenv(); // Ignore error if .env is missing in prod
     let _ = env_logger::try_init();
 
     tauri::Builder::default()
         .plugin(tauri_plugin_notification::init())
-        .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
         .invoke_handler(tauri::generate_handler![
@@ -39,10 +36,10 @@ fn main() {
             let _tray = TrayIconBuilder::new()
                 .icon(app.default_window_icon().unwrap().clone())
                 .menu(&menu)
-                .menu_on_left_click(true)
+                .show_menu_on_left_click(true)
                 .on_menu_event(|app, event| match event.id.as_ref() {
                     "quit" => {
-                        std::process::exit(0);
+                        app.exit(0);
                     }
                     "toggle" => {
                         if let Some(window) = app.get_webview_window("main") {

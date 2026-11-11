@@ -1,6 +1,6 @@
 #![cfg(target_os = "windows")]
 
-use window_vibrancy::{apply_acrylic, clear_blur};
+use window_vibrancy::clear_blur;
 use windows::Win32::Graphics::Dwm::{DwmSetWindowAttribute, DWMWA_BORDER_COLOR, DWMWA_COLOR_NONE};
 use windows::Win32::Foundation::HWND;
 
